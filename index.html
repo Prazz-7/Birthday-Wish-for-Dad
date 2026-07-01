@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Happy Birthday, Dad!</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&amp;family=Fraunces:ital,wght@0,400;0,600;1,500&amp;family=Nunito:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+      :root {
+        --cream: #fdf6ec;
+        --paper: #fffaf2;
+        --coral: #ff8a65;
+        --coral-deep: #e8663f;
+        --teal: #2c4a52;
+        --gold: #e8b44f;
+        --olive: #8b9474;
+        --line: #e4d8c3;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          radial-gradient(
+            circle at 15% 8%,
+            rgba(255, 138, 101, 0.1),
+            transparent 40%
+          ),
+          radial-gradient(
+            circle at 85% 92%,
+            rgba(139, 148, 116, 0.12),
+            transparent 45%
+          ),
+          var(--cream);
+        font-family: "Nunito", sans-serif;
+        color: var(--teal);
+        overflow-x: hidden;
+        min-height: 100vh;
+      }
+
+      /* Floating balloons — signature element */
+      .balloon-field {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+      .balloon {
+        position: absolute;
+        bottom: -140px;
+        width: 46px;
+        height: 58px;
+        border-radius: 50% 50% 48% 48%;
+        opacity: 0.85;
+        animation: rise linear infinite;
+      }
+      .balloon::after {
+        content: "";
+        position: absolute;
+        bottom: -34px;
+        left: 50%;
+        width: 1px;
+        height: 34px;
+        background: rgba(44, 74, 82, 0.25);
+      }
+      .balloon::before {
+        content: "";
+        position: absolute;
+        top: 14%;
+        left: 22%;
+        width: 10px;
+        height: 14px;
+        background: rgba(255, 255, 255, 0.35);
+        border-radius: 50%;
+        filter: blur(1px);
+      }
+      .b1 {
+        left: 6%;
+        background: var(--coral);
+        animation-duration: 16s;
+        animation-delay: 0s;
+      }
+      .b2 {
+        left: 22%;
+        background: var(--gold);
+        animation-duration: 19s;
+        animation-delay: 2s;
+        width: 38px;
+        height: 48px;
+      }
+      .b3 {
+        left: 48%;
+        background: var(--olive);
+        animation-duration: 22s;
+        animation-delay: 5s;
+      }
+      .b4 {
+        left: 68%;
+        background: var(--coral-deep);
+        animation-duration: 17s;
+        animation-delay: 1s;
+        width: 42px;
+        height: 54px;
+      }
+      .b5 {
+        left: 85%;
+        background: var(--gold);
+        animation-duration: 20s;
+        animation-delay: 7s;
+        width: 36px;
+        height: 46px;
+      }
+
+      @keyframes rise {
+        0% {
+          transform: translateY(0) translateX(0) rotate(-4deg);
+        }
+        50% {
+          transform: translateY(-60vh) translateX(18px) rotate(4deg);
+        }
+        100% {
+          transform: translateY(-125vh) translateX(-14px) rotate(-6deg);
+          opacity: 0.85;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .balloon {
+          animation: none;
+          display: none;
+        }
+      }
+
+      .wrap {
+        position: relative;
+        z-index: 1;
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 44px 24px 70px;
+      }
+
+      .eyebrow {
+        text-align: center;
+        font-size: 12px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--olive);
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+
+      h1 {
+        font-family: "Caveat", cursive;
+        text-align: center;
+        font-size: 64px;
+        line-height: 0.95;
+        margin: 0 0 6px;
+        color: var(--coral-deep);
+        font-weight: 700;
+      }
+
+      h1 span {
+        display: block;
+        font-family: "Fraunces", serif;
+        font-style: italic;
+        font-weight: 600;
+        font-size: 28px;
+        color: var(--teal);
+        letter-spacing: 0.5px;
+        margin-top: 2px;
+      }
+
+      .sub {
+        text-align: center;
+        font-size: 15px;
+        color: var(--teal);
+        opacity: 0.75;
+        margin: 10px 0 34px;
+      }
+
+      /* Polaroid photo container */
+      .polaroid-shell {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 10px;
+      }
+
+      .polaroid {
+        background: var(--paper);
+        padding: 16px 16px 54px;
+        box-shadow:
+          0 18px 40px -14px rgba(44, 74, 82, 0.28),
+          0 2px 6px rgba(44, 74, 82, 0.08);
+        transform: rotate(-2.5deg);
+        position: relative;
+        width: 100%;
+        max-width: 340px;
+      }
+
+      .tape {
+        position: absolute;
+        top: -14px;
+        left: 50%;
+        transform: translateX(-50%) rotate(-3deg);
+        width: 90px;
+        height: 30px;
+        background: rgba(232, 180, 79, 0.55);
+        border: 1px solid rgba(232, 180, 79, 0.7);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+      }
+
+      .photo-frame {
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        background: repeating-linear-gradient(
+          45deg,
+          #efe6d6,
+          #efe6d6 10px,
+          #e7dcc7 10px,
+          #e7dcc7 20px
+        );
+        border: 1px dashed #c9b892;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #a3906a;
+        font-size: 13px;
+        line-height: 1.5;
+        padding: 20px;
+      }
+
+      .photo-frame svg {
+        display: block;
+        margin: 0 auto 10px;
+        opacity: 0.55;
+      }
+
+      .photo-frame {
+        cursor: default;
+        padding: 0;
+        overflow: hidden;
+      }
+
+      .photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      #photoFallback {
+        display: none;
+        width: 100%;
+        height: 100%;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 20px;
+      }
+
+      .caption {
+        font-family: "Caveat", cursive;
+        text-align: center;
+        font-size: 24px;
+        color: var(--teal);
+        margin-top: 14px;
+        letter-spacing: 0.5px;
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin: 38px 0 26px;
+        color: var(--olive);
+      }
+      .divider .line {
+        width: 44px;
+        height: 1px;
+        background: var(--line);
+      }
+
+      .letter {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 28px 24px 26px;
+        position: relative;
+        box-shadow: 0 10px 26px -18px rgba(44, 74, 82, 0.35);
+      }
+
+      .letter::before {
+        content: "";
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        border: 1px solid rgba(232, 180, 79, 0.35);
+        pointer-events: none;
+      }
+
+      .letter h2 {
+        font-family: "Fraunces", serif;
+        font-style: italic;
+        font-weight: 600;
+        font-size: 20px;
+        margin: 0 0 14px;
+        color: var(--coral-deep);
+      }
+
+      .letter p {
+        font-size: 15.5px;
+        line-height: 1.85;
+        margin: 0 0 14px;
+        color: var(--teal);
+      }
+
+      .letter p:last-child {
+        margin-bottom: 0;
+      }
+
+      .signoff {
+        font-family: "Caveat", cursive;
+        font-size: 26px;
+        color: var(--coral-deep);
+        text-align: right;
+        margin-top: 18px;
+      }
+
+      .love-note {
+        text-align: center;
+        margin-top: 40px;
+      }
+      .love-note .heart {
+        font-size: 22px;
+        color: var(--coral);
+        display: block;
+        margin-bottom: 8px;
+      }
+      .love-note p {
+        font-family: "Caveat", cursive;
+        font-size: 22px;
+        color: var(--teal);
+        margin: 0;
+      }
+
+      footer {
+        text-align: center;
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--olive);
+        opacity: 0.7;
+        margin-top: 46px;
+      }
+
+      @media (max-width: 380px) {
+        h1 {
+          font-size: 52px;
+        }
+        h1 span {
+          font-size: 22px;
+        }
+      }
+    </style>
+<style>
+/* Fireworks */
+body.fireworks-disabled {
+  background: 
+    linear-gradient(#0007, #0000),
+    #123;
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+@keyframes firework {
+  0% { 
+  	transform: translate(var(--x), var(--initialY)); width: var(--initialSize); opacity: 1; 
+  	}
+  50% {
+   width: 0.5vmin; opacity: 1;
+    }
+  100% {
+   width: var(--finalSize); opacity: 0; 
+		}
+}
+
+/* @keyframes fireworkPseudo {
+  0% { transform: translate(-50%, -50%); width: var(--initialSize); opacity: 1; }
+  50% { width: 0.5vmin; opacity: 1; }
+  100% { width: var(--finalSize); opacity: 0; }
+}
+ */
+.firework,
+.firework::before,
+.firework::after
+{
+  --initialSize: 0.5vmin;
+  --finalSize: 45vmin;
+  --particleSize: 0.2vmin;
+  --color1: yellow;
+  --color2: khaki;
+  --color3: white;
+  --color4: lime;
+  --color5: gold;
+  --color6: mediumseagreen;
+  --y: -30vmin;
+  --x: -50%;
+  --initialY: 60vmin;
+  content: "";
+  animation: firework 2s infinite;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, var(--y));
+  width: var(--initialSize);
+  aspect-ratio: 1;
+  background: 
+    /*
+    radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 0% 0%,
+    radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 100% 0%,
+    radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 100% 100%,
+    radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 0% 100%,
+    */
+    
+    radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 50% 0%,
+    radial-gradient(circle, var(--color2) var(--particleSize), #0000 0) 100% 50%,
+    radial-gradient(circle, var(--color3) var(--particleSize), #0000 0) 50% 100%,
+    radial-gradient(circle, var(--color4) var(--particleSize), #0000 0) 0% 50%,
+    
+    /* bottom right */
+    radial-gradient(circle, var(--color5) var(--particleSize), #0000 0) 80% 90%,
+    radial-gradient(circle, var(--color6) var(--particleSize), #0000 0) 95% 90%,
+    radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 90% 70%,
+    radial-gradient(circle, var(--color2) var(--particleSize), #0000 0) 100% 60%,
+    radial-gradient(circle, var(--color3) var(--particleSize), #0000 0) 55% 80%,
+    radial-gradient(circle, var(--color4) var(--particleSize), #0000 0) 70% 77%,
+    
+    /* bottom left */
+    radial-gradient(circle, var(--color5) var(--particleSize), #0000 0) 22% 90%,
+    radial-gradient(circle, var(--color6) var(--particleSize), #0000 0) 45% 90%,
+    radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 33% 70%,
+    radial-gradient(circle, var(--color2) var(--particleSize), #0000 0) 10% 60%,
+    radial-gradient(circle, var(--color3) var(--particleSize), #0000 0) 31% 80%,
+    radial-gradient(circle, var(--color4) var(--particleSize), #0000 0) 28% 77%,
+    radial-gradient(circle, var(--color5) var(--particleSize), #0000 0) 13% 72%,
+    
+    /* top left */
+    radial-gradient(circle, var(--color6) var(--particleSize), #0000 0) 80% 10%,
+    radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 95% 14%,
+    radial-gradient(circle, var(--color2) var(--particleSize), #0000 0) 90% 23%,
+    radial-gradient(circle, var(--color3) var(--particleSize), #0000 0) 100% 43%,
+    radial-gradient(circle, var(--color4) var(--particleSize), #0000 0) 85% 27%,
+    radial-gradient(circle, var(--color5) var(--particleSize), #0000 0) 77% 37%,
+    radial-gradient(circle, var(--color6) var(--particleSize), #0000 0) 60% 7%,
+    
+    /* top right */
+    radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 22% 14%,
+    radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 45% 20%,
+    radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 33% 34%,
+    radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 10% 29%,
+    radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 31% 37%,
+    radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 28% 7%,
+    radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 13% 42%
+    ;
+  background-size: var(--initialSize) var(--initialSize);
+  background-repeat: no-repeat;
+}
+
+.firework::before {
+  --x: -50%;
+  --y: -50%;
+  --initialY: -50%;
+/* transform: translate(-20vmin, -2vmin) rotate(40deg) scale(1.3) rotateY(40deg); */
+  transform: translate(-50%, -50%) rotate(40deg) scale(1.3) rotateY(40deg);
+/* animation: fireworkPseudo 2s infinite; */
+}
+
+.firework::after {
+  --x: -50%;
+  --y: -50%;
+  --initialY: -50%;
+/* transform: translate(44vmin, -50%) rotate(170deg) scale(1.15) rotateY(-30deg); */
+  transform: translate(-50%, -50%) rotate(170deg) scale(1.15) rotateY(-30deg);
+/* animation: fireworkPseudo 2s infinite; */
+}
+
+.firework:nth-child(2) {
+  --x: 30vmin;
+}
+
+.firework:nth-child(2),
+.firework:nth-child(2)::before,
+.firework:nth-child(2)::after {
+  --color1: pink;
+  --color2: violet;
+  --color3: fuchsia;
+  --color4: orchid;
+  --color5: plum;
+  --color6: lavender;  
+  --finalSize: 40vmin;
+  left: 30%;
+  top: 60%;
+  animation-delay: -0.25s;
+}
+
+.firework:nth-child(3) {
+  --x: -30vmin;
+  --y: -50vmin;
+}
+
+.firework:nth-child(3),
+.firework:nth-child(3)::before,
+.firework:nth-child(3)::after {
+  --color1: cyan;
+  --color2: lightcyan;
+  --color3: lightblue;
+  --color4: #4c6d57;
+  --color5: #545ee9;
+  --color6: lavender;
+  --finalSize: 35vmin;
+  left: 70%;
+  top: 60%;
+  animation-delay: -0.4s;
+}
+</style></head>
+<body><div aria-hidden="true" id="fireworks" style="position:fixed;inset:0;pointer-events:none;z-index:0;"><div class="firework"></div><div class="firework"></div><div class="firework"></div><div class="firework"></div><div class="firework"></div><div class="firework"></div><div class="firework"></div><div class="firework"></div><div class="firework"></div><div class="firework"></div><div class="firework"></div><div class="firework"></div><div class="firework"></div><div class="firework"></div></div>
+<div aria-hidden="true" class="balloon-field">
+<div class="balloon b1"></div>
+<div class="balloon b2"></div>
+<div class="balloon b3"></div>
+<div class="balloon b4"></div>
+<div class="balloon b5"></div>
+</div>
+<div class="wrap">
+<div class="eyebrow">Today we celebrate</div>
+<h1>Happy Birthday<span>to the best dad in the world</span></h1>
+<p class="sub">A little corner of the internet, made just for you.</p>
+<div class="polaroid-shell">
+<div class="polaroid">
+<div class="tape"></div>
+<!-- 📸 PHOTO CONTAINER — replace src below with your photo's filename -->
+<div class="photo-frame" id="photoFrame">
+<img alt="Dad" id="dadPhoto" onerror="
+                this.style.display = 'none';
+                document.getElementById('photoFallback').style.display = 'flex';
+              " src="WhatsApp Image 2026-07-01 at 5.41.59 PM.jpeg"/>
+<div id="photoFallback">
+<svg fill="none" height="40" stroke="#a3906a" stroke-width="1.4" viewbox="0 0 24 24" width="40">
+<rect height="15" rx="2" width="18" x="3" y="5"></rect>
+<circle cx="9" cy="11" r="2"></circle>
+<path d="M21 17l-5.5-5.5a2 2 0 0 0-2.8 0L4 21"></path>
+</svg>
+</div>
+</div>
+<div class="caption">We love you, Baba 🎈</div>
+</div>
+</div>
+<div aria-hidden="true" class="divider">
+<div class="line"></div>
+<svg fill="#e8b44f" height="16" viewbox="0 0 24 24" width="16">
+<path d="M12 21s-7.5-4.7-10-9.3C.4 8.1 2.3 4 6.2 4c2.1 0 3.7 1.2 4.8 2.9C12.1 5.2 13.7 4 15.8 4 19.7 4 21.6 8.1 20 11.7 19.5 4 12 21 12 21z"></path>
+</svg>
+<div class="line"></div>
+</div>
+<div class="letter">
+<h2>Dear Baba,</h2>
+<p>
+          म यो कुरा जति भन्नुपर्थ्यो, त्यति कहिल्यै भन्न सकिनँ। त्यसैले आज खुलेर
+          भन्न चाहन्छु— धन्यवाद, बाबा। तपाईं जस्तो हुनुहुन्छ, त्यसकै लागि
+          धन्यवाद। हरेक बिहानको मेहनत, राति अबेरसम्म गर्नुभएको परिश्रम, मैले
+          सायद कहिल्यै नदेखेका ती मौन त्यागहरू, र मैले दुई पटक भन्नु नपरी हरेक
+          पटक मेरो साथमा उभिनुभएकोमा धन्यवाद।
+        </p>
+<p>
+          तपाईं सधैं मेरो सबैभन्दा बलियो सहारा बन्नुभयो। तपाईंको हिम्मतले कठिन
+          दिनहरूलाई सहज बनाइदियो, र तपाईंको मायाले सामान्य दिनहरूलाई पनि विशेष
+          बनाइदियो। आज म जे छु, त्यसको धेरै हिस्सा तपाईंले दिएको माया, संस्कार र
+          साथको कारण सम्भव भएको हो।
+        </p>
+<p>
+          त्यसैले आज यो सानो शब्द तपाईंका लागि, बाबा। आशा छ, आजको दिन तपाईंका
+          लागि पनि त्यत्तिकै विशेष बनोस्, जति तपाईंले मेरो हरेक दिनलाई विशेष
+          बनाइदिनुभएको छ। म तपाईंलाई शब्दहरूले व्यक्त गर्न सकिनेभन्दा धेरै माया
+          गर्छु। ❤️
+        </p>
+<div class="signoff">— your girl 💛</div>
+</div>
+<div class="love-note">
+<span class="heart">✨</span>
+<p>Happy Birthday. I love you endlessly.</p>
+</div>
+<footer>Made with love, just for you</footer>
+</div>
+</body>
+</html>
